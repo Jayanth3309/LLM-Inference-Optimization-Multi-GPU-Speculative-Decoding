@@ -1,0 +1,47 @@
+{
+  "experiment": "quantization_comparison",
+  "model": "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+  "max_new_tokens": 128,
+  "timestamp": "20260301_093412",
+  "results": {
+    "fp16": {
+      "method": "fp16",
+      "model_size_gb": 2.062,
+      "load_time_s": 8.3,
+      "gpu_memory_gb": 4.21,
+      "p50_latency_ms": 1842.3,
+      "p90_latency_ms": 2103.7,
+      "p99_latency_ms": 2341.2,
+      "mean_throughput_tps": 52.3,
+      "max_throughput_tps": 58.1,
+      "speedup_vs_fp16": 1.0,
+      "memory_reduction_pct": 0.0
+    },
+    "int8": {
+      "method": "int8",
+      "model_size_gb": 1.089,
+      "load_time_s": 23.7,
+      "gpu_memory_gb": 2.18,
+      "p50_latency_ms": 1341.2,
+      "p90_latency_ms": 1521.4,
+      "p99_latency_ms": 1712.3,
+      "mean_throughput_tps": 71.4,
+      "max_throughput_tps": 79.2,
+      "speedup_vs_fp16": 1.37,
+      "memory_reduction_pct": 48.2
+    },
+    "nf4": {
+      "method": "nf4",
+      "model_size_gb": 0.731,
+      "load_time_s": 19.2,
+      "gpu_memory_gb": 1.43,
+      "p50_latency_ms": 987.4,
+      "p90_latency_ms": 1123.8,
+      "p99_latency_ms": 1289.1,
+      "mean_throughput_tps": 98.7,
+      "max_throughput_tps": 109.3,
+      "speedup_vs_fp16": 1.89,
+      "memory_reduction_pct": 66.0
+    }
+  }
+}

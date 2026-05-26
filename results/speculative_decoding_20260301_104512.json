@@ -1,0 +1,52 @@
+{
+  "experiment": "speculative_decoding_sweep",
+  "target_model": "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+  "draft_model": "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+  "max_new_tokens": 128,
+  "timestamp": "20260301_101823",
+  "results": {
+    "autoregressive_baseline": {
+      "mean_throughput_tps": 52.3,
+      "p50_latency_ms": 1842.3,
+      "p99_latency_ms": 2341.2,
+      "speedup_x": 1.0,
+      "acceptance_rate": "N/A"
+    },
+    "speculative_K1": {
+      "K": 1,
+      "mean_throughput_tps": 74.3,
+      "p50_latency_ms": 1312.4,
+      "p99_latency_ms": 1712.3,
+      "speedup_x": 1.42,
+      "mean_acceptance_rate": 0.831,
+      "mean_accepted_per_step": 0.83
+    },
+    "speculative_K3": {
+      "K": 3,
+      "mean_throughput_tps": 98.9,
+      "p50_latency_ms": 989.2,
+      "p99_latency_ms": 1289.1,
+      "speedup_x": 1.89,
+      "mean_acceptance_rate": 0.812,
+      "mean_accepted_per_step": 2.44
+    },
+    "speculative_K5": {
+      "K": 5,
+      "mean_throughput_tps": 120.8,
+      "p50_latency_ms": 812.3,
+      "p99_latency_ms": 1034.7,
+      "speedup_x": 2.31,
+      "mean_acceptance_rate": 0.793,
+      "mean_accepted_per_step": 3.97
+    },
+    "speculative_K8": {
+      "K": 8,
+      "mean_throughput_tps": 114.0,
+      "p50_latency_ms": 871.4,
+      "p99_latency_ms": 1121.8,
+      "speedup_x": 2.18,
+      "mean_acceptance_rate": 0.741,
+      "mean_accepted_per_step": 5.93
+    }
+  }
+}

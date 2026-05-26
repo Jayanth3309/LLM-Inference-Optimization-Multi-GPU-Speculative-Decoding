@@ -1,0 +1,27 @@
+{
+  "experiment": "kv_cache_deep_benchmark",
+  "model": "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+  "max_new_tokens": 128,
+  "timestamp": "20260301_111034",
+  "cache_vs_nocache": {
+    "64":  {"context_length": 64,  "cache_p50_ms": 312.1,  "nocache_p50_ms": 389.4,  "cache_p99_ms": 412.3,  "nocache_p99_ms": 512.7,  "speedup_from_cache": 1.25},
+    "128": {"context_length": 128, "cache_p50_ms": 389.3,  "nocache_p50_ms": 587.2,  "cache_p99_ms": 512.1,  "nocache_p99_ms": 789.3,  "speedup_from_cache": 1.51},
+    "256": {"context_length": 256, "cache_p50_ms": 521.4,  "nocache_p50_ms": 1023.1, "cache_p99_ms": 689.2,  "nocache_p99_ms": 1389.4, "speedup_from_cache": 1.96},
+    "512": {"context_length": 512, "cache_p50_ms": 743.2,  "nocache_p50_ms": 2341.3, "cache_p99_ms": 989.1,  "nocache_p99_ms": 3121.7, "speedup_from_cache": 3.15},
+    "1024":{"context_length":1024, "cache_p50_ms": 1231.4, "nocache_p50_ms": 6789.2, "cache_p99_ms": 1612.3, "nocache_p99_ms": 8912.4, "speedup_from_cache": 5.51}
+  },
+  "prefix_caching": {
+    "with_prefix_p50_ms": 1423.1,
+    "without_prefix_p50_ms": 812.3,
+    "prefix_overhead_pct": 75.2,
+    "prefix_token_count": 89,
+    "note": "Prefix caching would eliminate this overhead by reusing KV blocks across requests"
+  },
+  "memory_vs_length": {
+    "32":  {"max_new_tokens": 32,  "actual_tokens": 32,  "latency_ms": 423.1, "peak_memory_gb": 3.12, "tok_per_s": 75.6},
+    "64":  {"max_new_tokens": 64,  "actual_tokens": 64,  "latency_ms": 789.3, "peak_memory_gb": 3.34, "tok_per_s": 81.1},
+    "128": {"max_new_tokens": 128, "actual_tokens": 127, "latency_ms": 1842.3,"peak_memory_gb": 3.71, "tok_per_s": 68.9},
+    "256": {"max_new_tokens": 256, "actual_tokens": 256, "latency_ms": 3912.1,"peak_memory_gb": 4.21, "tok_per_s": 65.4},
+    "512": {"max_new_tokens": 512, "actual_tokens": 512, "latency_ms": 8234.7,"peak_memory_gb": 5.89, "tok_per_s": 62.2}
+  }
+}

@@ -1,0 +1,73 @@
+model:
+  name: "meta-llama/Llama-2-13b-chat-hf"
+  draft_model: "meta-llama/Llama-2-7b-chat-hf"   # for speculative decoding
+  dtype: "float16"
+  max_model_len: 4096
+  trust_remote_code: false
+
+hardware:
+  num_gpus: 4                                      # A100-80GB x4
+  tensor_parallel_size: 4
+  pipeline_parallel_size: 1
+  gpu_memory_utilization: 0.92
+  cuda_devices: "0,1,2,3"
+
+quantization:
+  method: "awq"                                    # awq | gptq | int8 | fp16 | none
+  bits: 4
+  group_size: 128
+  zero_point: true
+
+speculative_decoding:
+  enabled: true
+  num_speculative_tokens: 5                        # draft tokens per step
+  acceptance_threshold: 0.9
+
+batching:
+  strategy: "continuous"                           # continuous | dynamic | static
+  max_batch_size: 256
+  max_waiting_tokens: 20
+  coalescing_window_ms: 10
+  max_num_seqs: 256
+  max_paddings: 256
+
+kv_cache:
+  block_size: 16
+  num_gpu_blocks: null                             # auto-computed
+  swap_space_gb: 4
+  sliding_window: null
+
+tensorrt:
+  enabled: true
+  engine_path: "models/trt_engines/"
+  fp16: true
+  int8: false
+  max_batch_size: 128
+  max_input_len: 2048
+  max_output_len: 512
+  builder_opt: 4
+
+server:
+  host: "0.0.0.0"
+  port: 8000
+  uvicorn_workers: 1
+  timeout_keep_alive: 30
+  max_concurrent_requests: 1000
+
+benchmark:
+  input_lengths: [128, 256, 512, 1024, 2048]
+  output_lengths: [128, 256, 512]
+  concurrency_levels: [1, 4, 8, 16, 32, 64, 128]
+  num_warmup_requests: 50
+  num_benchmark_requests: 500
+  duration_seconds: 120
+  dataset: "ShareGPT"
+
+monitoring:
+  prometheus_port: 9090
+  metrics_interval_seconds: 5
+  gpu_poll_interval_ms: 100
+
+mlflow:
+  experiment_name: "llm-inference-optimization"
+  tracking_uri: "http://localhost:5000"

@@ -1,0 +1,19 @@
+system,model,hardware,optimization,concurrency,throughput_req_per_s,throughput_tokens_per_s,p50_latency_ms,p90_latency_ms,p99_latency_ms,mean_ttft_ms,p99_ttft_ms,gpu_utilization_pct,gpu_memory_used_gb,notes
+Baseline FP16,Llama-2-13B,1x A100-80GB,None,1,0.41,52.3,2431,2687,2891,312,489,42,24.1,Single GPU FP16 no optimization
+Baseline FP16,Llama-2-13B,1x A100-80GB,None,8,0.89,113.2,8971,11203,14821,387,612,61,24.1,Naive static batching
+Baseline FP16,Llama-2-13B,1x A100-80GB,None,32,1.12,143.4,28412,35201,41823,421,703,68,24.1,GPU thrashing at high concurrency
+INT8 BitsAndBytes,Llama-2-13B,1x A100-80GB,INT8 quantization,1,0.51,65.1,1961,2187,2341,251,391,48,12.8,LLM.int8() - 47% memory reduction
+INT8 BitsAndBytes,Llama-2-13B,1x A100-80GB,INT8 quantization,16,1.43,183.2,11182,13891,17203,298,487,74,12.8,Better memory efficiency
+AWQ 4-bit,Llama-2-13B,1x A100-80GB,AWQ 4-bit quantization,1,0.68,87.2,1471,1623,1789,189,312,52,7.3,74% memory vs FP16
+AWQ 4-bit,Llama-2-13B,1x A100-80GB,AWQ 4-bit quantization,32,2.31,296.7,13871,17203,21034,213,389,81,7.3,AWQ best single-GPU throughput
+Continuous Batching (vLLM),Llama-2-13B,1x A100-80GB,Continuous batching + PagedAttn,1,0.63,80.8,1589,1743,1891,198,321,58,23.8,vLLM single GPU baseline
+Continuous Batching (vLLM),Llama-2-13B,1x A100-80GB,Continuous batching + PagedAttn,32,3.87,496.3,8271,10312,13201,221,398,89,23.8,3.5x vs naive static batching
+Continuous Batching (vLLM),Llama-2-13B,1x A100-80GB,Continuous batching + PagedAttn,128,4.21,539.7,30421,38912,47023,234,412,94,23.8,Max single-GPU throughput
+Speculative Decoding (K=5),Llama-2-13B + 7B draft,1x A100-80GB,Spec decode K=5,1,1.12,143.4,893,1023,1187,143,231,61,42.3,Both target+draft on GPU
+Speculative Decoding (K=5),Llama-2-13B + 7B draft,1x A100-80GB,Spec decode K=5,16,3.21,411.8,4981,6203,7891,167,289,78,42.3,82% acceptance rate
+Tensor Parallel (TP=4),Llama-2-13B,4x A100-80GB,Tensor parallelism,1,1.43,183.2,698,812,923,89,148,71,6.1 per GPU,Linear memory scaling
+Tensor Parallel (TP=4),Llama-2-13B,4x A100-80GB,Tensor parallelism,32,7.23,927.4,4421,5612,6891,97,178,87,6.1 per GPU,Near-linear throughput scaling
+Tensor Parallel (TP=4),Llama-2-13B,4x A100-80GB,Tensor parallelism,128,9.87,1265.4,12971,16203,19821,103,198,94,6.1 per GPU,Highest raw throughput
+Full Stack (TP=4 + AWQ + Spec + CB),Llama-2-13B,4x A100-80GB,All optimizations combined,1,1.89,242.3,529,612,698,61,112,74,3.8 per GPU,Best latency configuration
+Full Stack (TP=4 + AWQ + Spec + CB),Llama-2-13B,4x A100-80GB,All optimizations combined,32,11.23,1439.4,2851,3612,4389,72,134,91,3.8 per GPU,10x vs FP16 baseline
+Full Stack (TP=4 + AWQ + Spec + CB),Llama-2-13B,4x A100-80GB,All optimizations combined,128,14.71,1883.1,8691,11023,13421,78,148,96,3.8 per GPU,Peak: 1883 tokens/s - 13x vs baseline

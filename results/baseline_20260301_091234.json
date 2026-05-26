@@ -1,0 +1,18 @@
+{
+  "experiment": "baseline_fp16",
+  "model": "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX 4090",
+  "optimization": "none",
+  "max_new_tokens": 128,
+  "num_runs": 10,
+  "p50_latency_ms": 1842.3,
+  "p90_latency_ms": 2103.7,
+  "p99_latency_ms": 2341.2,
+  "mean_latency_ms": 1891.4,
+  "mean_throughput_tps": 52.3,
+  "p50_throughput_tps": 51.8,
+  "gpu_memory_peak_gb": 4.21,
+  "gpu_memory_model_gb": 2.06,
+  "timestamp": "20260301_091234"
+}

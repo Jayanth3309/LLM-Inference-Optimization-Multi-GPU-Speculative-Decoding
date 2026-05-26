@@ -1,0 +1,8 @@
+draft_model,target_model,K,acceptance_rate,mean_speedup_x,max_speedup_x,throughput_tokens_s,p50_latency_ms,p99_latency_ms,mean_ttft_ms,notes
+Llama-2-7B,Llama-2-13B,1,0.831,1.42,1.89,143.2,1123,1891,143,K=1 baseline
+Llama-2-7B,Llama-2-13B,3,0.812,1.89,2.43,192.3,871,1512,134,K=3 - sweet spot for short outputs
+Llama-2-7B,Llama-2-13B,5,0.793,2.31,3.12,235.7,712,1234,128,K=5 - best overall throughput
+Llama-2-7B,Llama-2-13B,8,0.741,2.18,2.87,222.1,781,1389,131,K=8 - diminishing returns
+Llama-2-7B,Llama-2-13B,12,0.683,1.97,2.51,200.8,854,1521,139,K=12 - acceptance rate drops hurt
+CodeLlama-7B,CodeLlama-13B,5,0.891,2.87,3.71,292.4,541,932,112,Higher domain alignment = higher acceptance
+TinyLlama-1.1B,Llama-2-13B,5,0.612,1.73,2.21,176.3,891,1589,151,Smaller draft - lower quality

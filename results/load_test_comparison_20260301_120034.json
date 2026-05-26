@@ -1,0 +1,37 @@
+{
+  "experiment": "multi_load_comparison",
+  "model": "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+  "max_new_tokens": 128,
+  "load_levels": {
+    "light":  {"concurrency": 1, "num_requests": 12},
+    "medium": {"concurrency": 4, "num_requests": 24},
+    "heavy":  {"concurrency": 8, "num_requests": 48}
+  },
+  "timestamp": "20260301_120034",
+  "systems": {
+    "Baseline": {
+      "_meta": {"method": "fp16", "gpu_memory_gb": 4.21},
+      "light":  {"throughput_req_s": 0.54, "throughput_tokens_s": 52.3,  "p50_latency_ms": 1842, "p95_latency_ms": 2103, "p99_latency_ms": 2341, "mean_ttft_ms": 312, "mean_tps": 52.3},
+      "medium": {"throughput_req_s": 0.61, "throughput_tokens_s": 58.7,  "p50_latency_ms": 6523, "p95_latency_ms": 7812, "p99_latency_ms": 9034, "mean_ttft_ms": 421, "mean_tps": 48.1},
+      "heavy":  {"throughput_req_s": 0.43, "throughput_tokens_s": 41.2,  "p50_latency_ms": 18432,"p95_latency_ms": 23109,"p99_latency_ms": 28341,"mean_ttft_ms": 687, "mean_tps": 38.7}
+    },
+    "NF4 Quantized": {
+      "_meta": {"method": "nf4", "gpu_memory_gb": 1.43},
+      "light":  {"throughput_req_s": 1.02, "throughput_tokens_s": 98.7,  "p50_latency_ms": 987,  "p95_latency_ms": 1123, "p99_latency_ms": 1289, "mean_ttft_ms": 189, "mean_tps": 98.7},
+      "medium": {"throughput_req_s": 1.34, "throughput_tokens_s": 128.9, "p50_latency_ms": 2981, "p95_latency_ms": 3421, "p99_latency_ms": 4012, "mean_ttft_ms": 231, "mean_tps": 94.2},
+      "heavy":  {"throughput_req_s": 1.21, "throughput_tokens_s": 116.4, "p50_latency_ms": 6612, "p95_latency_ms": 7891, "p99_latency_ms": 9123, "mean_ttft_ms": 298, "mean_tps": 88.3}
+    },
+    "Speculative Decoding (K=5)": {
+      "_meta": {"method": "speculative_k5", "gpu_memory_gb": 5.83},
+      "light":  {"throughput_req_s": 1.24, "throughput_tokens_s": 120.8, "p50_latency_ms": 812,  "p95_latency_ms": 934,  "p99_latency_ms": 1034, "mean_ttft_ms": 143, "mean_tps": 120.8},
+      "medium": {"throughput_req_s": 1.71, "throughput_tokens_s": 164.3, "p50_latency_ms": 2341, "p95_latency_ms": 2789, "p99_latency_ms": 3201, "mean_ttft_ms": 178, "mean_tps": 112.3},
+      "heavy":  {"throughput_req_s": 1.58, "throughput_tokens_s": 151.2, "p50_latency_ms": 5063, "p95_latency_ms": 6123, "p99_latency_ms": 7341, "mean_ttft_ms": 221, "mean_tps": 103.7}
+    },
+    "Continuous Batching (vLLM)": {
+      "_meta": {"method": "continuous_batching", "gpu_memory_gb": 23.8},
+      "light":  {"throughput_req_s": 0.63, "throughput_tokens_s": 80.8,  "p50_latency_ms": 1589, "p95_latency_ms": 1743, "p99_latency_ms": 1891, "mean_ttft_ms": 198, "mean_tps": 80.8},
+      "medium": {"throughput_req_s": 2.31, "throughput_tokens_s": 296.3, "p50_latency_ms": 1732, "p95_latency_ms": 2103, "p99_latency_ms": 2541, "mean_ttft_ms": 221, "mean_tps": 183.4},
+      "heavy":  {"throughput_req_s": 3.87, "throughput_tokens_s": 496.3, "p50_latency_ms": 2071, "p95_latency_ms": 3412, "p99_latency_ms": 5034, "mean_ttft_ms": 256, "mean_tps": 378.2}
+    }
+  }
+}
